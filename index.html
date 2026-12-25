@@ -37,6 +37,7 @@
       margin-bottom: 1rem;
     }
     .contact-form input, .contact-form textarea {
+      box-sizing: border-box;
       width: 100%;
       padding: 0.75rem;
       margin-bottom: 1rem;
@@ -102,17 +103,28 @@
     <section class="section">
       <h2>ติดต่อ / ขอใบเสนอราคา</h2>
       <form class="contact-form">
-        <input type="text" placeholder="ชื่อของคุณ" required />
-        <input type="email" placeholder="อีเมลติดต่อกลับ" required />
-        <textarea rows="5" placeholder="โปรเจกต์ที่ต้องการทำ หรือคำถามอื่น ๆ"></textarea>
+        <input type="text" name="name" aria-label="ชื่อของคุณ" placeholder="ชื่อของคุณ" required />
+        <input type="email" name="email" aria-label="อีเมลติดต่อกลับ" placeholder="อีเมลติดต่อกลับ" required />
+        <textarea rows="5" name="message" aria-label="รายละเอียดโปรเจกต์" placeholder="โปรเจกต์ที่ต้องการทำ หรือคำถามอื่น ๆ"></textarea>
         <button type="submit">ส่งคำขอ</button>
+        <p>ปุ่มนี้จะเปิดแอปอีเมลของคุณพร้อมข้อความที่กรอกไว้ กดส่งจากแอปอีเมลอีกครั้ง</p>
       </form>
     </section>
   </div>
 
   <footer>
-    Line: @9kasidit.dev | Email: hello@9kasidit.dev<br />
+    Line: @9kasidit.dev | Email: <a href="mailto:kasidit.wans@gmail.com">kasidit.wans@gmail.com</a> | เว็บปัจจุบัน: <a href="https://kasidit-wans.com">kasidit-wans.com</a><br />
     © 2025 9KASIDIT. All Rights Reserved Public.
   </footer>
+  <script>
+    // GitHub Pages has no server: the form hands the text over to the visitor's mail app
+    document.querySelector('.contact-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var data = new FormData(event.target);
+      var subject = 'ขอใบเสนอราคา: ' + data.get('name');
+      var body = data.get('message') + '\n\nจาก: ' + data.get('name') + '\nอีเมล: ' + data.get('email');
+      window.location.href = 'mailto:kasidit.wans@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  </script>
 </body>
 </html>
